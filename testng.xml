@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SauceDemo Automated Test Suite" parallel="false">
+    <test name="End To End Checkout Tests">
+        <classes>
+            <class name="com.saucedemo.tests.EndToEndCheckoutTest"/>
+        </classes>
+    </test>
+</suite>
