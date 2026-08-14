@@ -1,9 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="SauceDemo Automated Test Suite" parallel="false">
-    <test name="End To End Checkout Tests">
+
+<!--
+    TestNG Suite Configuration File for SauceDemo QA Automation Framework.
+    
+    Configuration Details:
+    - name: Overall name of the test suite execution.
+    - verbose: Controls console output log verbosity level (1 to 10). Level 2 gives clean progress summaries.
+    - parallel: Mode of parallel execution (false for sequential execution; can be changed to 'methods' or 'classes').
+-->
+<suite name="SauceDemo Automated Test Suite" verbose="2" parallel="false">
+
+    <!-- 
+        Functional Test Runner: Executes all POM test classes sequentially.
+        Each @Test method initializes a fresh WebDriver session via @BeforeMethod in BaseTest.
+    -->
+    <test name="SauceDemo End-To-End Functional Suite">
         <classes>
-            <class name="com.saucedemo.tests.EndToEndCheckoutTest"/>
+            <!-- 1. Authentication & Login Tests (Valid & Locked-out credentials) -->
+            <class name="com.saucedemo.tests.LoginTest"/>
+
+            <!-- 2. Product Catalog & Inventory Tests (Cart badge updates) -->
+            <class name="com.saucedemo.tests.InventoryTest"/>
+
+            <!-- 3. Checkout Flow & Order Processing Tests (Form validation & Complete Order) -->
+            <class name="com.saucedemo.tests.CheckoutTest"/>
         </classes>
     </test>
+
 </suite>
